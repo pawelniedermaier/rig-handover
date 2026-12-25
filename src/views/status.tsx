@@ -1,4 +1,20 @@
-import type { Status } from '../status.js';
+import { displayOrDash } from '../digest/display-or-dash.js';
+import type { NightOnBoard, Status } from '../status.js';
+
+function formatCount(value: number | undefined): string {
+  return value === undefined ? displayOrDash(null) : String(value);
+}
+
+function NightItem({ night }: { night: NightOnBoard }) {
+  const counts = night.counts;
+  return (
+    <li>
+      <a href={`/digest/${night.night}`}>{night.night}</a>
+      {' '}
+      ok {formatCount(counts?.ok)} · retry {formatCount(counts?.retry)} · fail {formatCount(counts?.fail)}
+    </li>
+  );
+}
 
 export function StatusBoard({ status }: { status: Status }) {
   return (
@@ -19,8 +35,8 @@ export function StatusBoard({ status }: { status: Status }) {
         <p class="mute">nothing in runs/</p>
       ) : (
         <ul>
-          {status.nights.map((n) => (
-            <li>{n}</li>
+          {status.nights.map((night) => (
+            <NightItem night={night} />
           ))}
         </ul>
       )}
