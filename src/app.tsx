@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { loadConfig, type RigConfig } from './config.js';
-import { readNight } from './digest/read-night.js';
+import { loadNight } from './digest/load-night.js';
 import { lane } from './lane.js';
 import { readStatus } from './status.js';
 import { DigestPage } from './views/digest.js';
@@ -12,6 +12,14 @@ export function createApp(config: RigConfig = loadConfig()) {
 
   app.get('/health', (c) => c.json({ ok: true, lane: lane().id }));
 
+  app.get('/api/digest/:night', (c) => {
+    const digest = loadNight(config.runsDir, c.req.param('night'));
+    if (digest === null) {
+      return c.json({ error: 'night not found' }, 404);
+    }
+    return c.json(digest);
+  });
+
   app.get('/', (c) =>
     c.html(
       <Layout title="status" lane={lane()}>
@@ -22,7 +30,7 @@ export function createApp(config: RigConfig = loadConfig()) {
 
   app.get('/digest/:night', (c) => {
     const night = c.req.param('night');
-    const digest = readNight(config.runsDir, night);
+    const digest = loadNight(config.runsDir, night);
     if (digest === null) {
       return c.notFound();
     }
