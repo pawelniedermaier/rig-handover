@@ -11,6 +11,19 @@ describe('status board', () => {
     expect(res.status).toBe(200);
     expect(html).toContain('TEST-MARKER');
     expect(html).toContain('2026-10-28');
+    expect(html).toContain('/digest/2026-10-27');
+    expect(html).toContain('/digest/2026-10-28');
+  });
+
+  it('links each night on disk to a digest that renders', async () => {
+    const app = createApp(config);
+    const board = await (await app.request('/')).text();
+    expect(board).toContain('href="/digest/2026-10-27"');
+    expect(board).toContain('href="/digest/2026-10-28"');
+    const first = await app.request('/digest/2026-10-27');
+    const second = await app.request('/digest/2026-10-28');
+    expect(first.status).toBe(200);
+    expect(second.status).toBe(200);
   });
 
   it('health answers with the lane id', async () => {
