@@ -9,6 +9,7 @@ Read first: `docs/vision.md`, `docs/styleguide.md`. Decisions: `docs/adr/`.
 
 - `pnpm dev` / `pnpm start`: serves on `PORT` (8787). Needs `.env` (copy `.env.example`).
 - `pnpm test`: vitest. `pnpm typecheck`: tsc.
+- `pnpm verify`: typecheck, then test.
 
 ## How work moves here
 
@@ -36,8 +37,23 @@ Shared skills live in `.agents/skills/`, one folder each, `SKILL.md` inside. Tha
 one source for every harness on the team. If yours loads skills from somewhere else, point it
 here (a link or a config entry). Don't copy: copies drift.
 
+The external harness [`pawelniedermaier/agent-setup`](https://github.com/pawelniedermaier/agent-setup)
+is a read-only reference for Cursor install, hooks, and shared wiring. Do not modify that repo
+from this project, and do not copy its files here. Project skills stay in `.agents/skills/`.
+
 ## Rules
 
 - Never commit `.env`, tokens or previews.
 - Don't touch `runs/`: those are real nights, read-only fixtures.
 - No client JS (ADR 0001).
+- Secrets stay local: `.env` is gitignored (copy `.env.example`). Production env vars and tokens
+  live only in Vercel or Cloudflare, never in the repo, commits, issues, or pull requests.
+- Commit authorship is split. Paweł Niedermaier signs only his own manual commits and merges.
+  Bots and agents in Cloud Agent or CI MUST use their own bot identity, for example
+  `Composer 2.5 <bot@pawelniedermaier>` or `Grok 4.7 <bot@pawelniedermaier>`. Zero bot commits
+  may be authored as Paweł Niedermaier.
+- Model budget: use the Cursor Models pool by default. Ask Paweł before using Other Models.
+  Log bot runs and model cost in the pull request (see `.github/PULL_REQUEST_TEMPLATE.md`).
+- Single writer: one worker owns an issue and its branch. Do not push over another worker's
+  branch without coordinating. Nothing merges to `main` without Paweł Niedermaier's explicit
+  approval.
