@@ -41,3 +41,32 @@ here (a link or a config entry). Don't copy: copies drift.
 - Never commit `.env`, tokens or previews.
 - Don't touch `runs/`: those are real nights, read-only fixtures.
 - No client JS (ADR 0001).
+
+## External harness reference
+
+Read-only reference for Cursor install, hooks, and shared harness wiring:
+[`pawelniedermaier/agent-setup`](https://github.com/pawelniedermaier/agent-setup). Lane skills and
+issue workflow stay in `.agents/skills/` here — do not copy harness files from `agent-setup` into
+this repo (copies drift).
+
+## Git, merge, and authorship
+
+- **Single writer:** one active worker per issue/branch; do not push over another worker's branch
+  without coordinating.
+- **Merge gate:** nothing merges to `main` without Paweł Niedermaier's explicit approval.
+- **Authorship separation:** Paweł Niedermaier signs only his own manual commits and merges.
+  Bots/agents (Cloud Agent, CI, and similar) MUST use their own bot identity, e.g.
+  `Composer 2.5 <bot@pawelniedermaier>` or `Grok 4.7 <bot@pawelniedermaier>`. Zero bot commits may
+  be authored as Paweł Niedermaier.
+
+## Model budget
+
+- Default: **Cursor Models** pool (included in plan).
+- Ask Paweł before using **Other Models**.
+- Record bot runs and model cost in each PR (see `.github/PULL_REQUEST_TEMPLATE.md`).
+
+## Secrets hygiene
+
+- Local secrets only in `.env` (gitignored); start from `.env.example`.
+- Production environment variables and tokens only in Vercel or Cloudflare — never in the repo,
+  commits, or issues.
