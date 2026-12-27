@@ -48,10 +48,14 @@ from this project, and do not copy its files here. Project skills stay in `.agen
 - No client JS (ADR 0001).
 - Secrets stay local: `.env` is gitignored (copy `.env.example`). Production env vars and tokens
   live only in Vercel or Cloudflare, never in the repo, commits, issues, or pull requests.
-- Commit authorship is split. Paweł Niedermaier signs only his own manual commits and merges.
-  Bots and agents in Cloud Agent or CI MUST use their own bot identity, for example
-  `Composer 2.5 <bot@pawelniedermaier>` or `Grok 4.7 <bot@pawelniedermaier>`. Zero bot commits
-  may be authored as Paweł Niedermaier.
+- Commit authorship is split. Paweł Niedermaier (manual commits and merges) uses `user.name`
+  `P Niedermaier` and his verified GitHub / Vercel `user.email`. Bots, Cloud Agent, and CI use a
+  distinct bot `user.name` (for example `Grok 4.7 (Bot)`, `Composer 2.5 (Bot)`, `Repo Pawel (Bot)`)
+  and Paweł's verified GitHub / Vercel `user.email` (`sortownik@gmail.com`). Bots NEVER commit with
+  Paweł's name (`Paweł Niedermaier` / `P Niedermaier`). Bots NEVER use an invalid or unverified
+  email such as `bot@pawelniedermaier` (it blocks Vercel Preview). Bot `user.email` must be
+  `sortownik@gmail.com` so Vercel recognizes the commit author and allows Preview and production
+  deploys automatically.
 - Model budget: use the Cursor Models pool by default. Ask Paweł before using Other Models.
   Log bot runs and model cost in the pull request (see `.github/PULL_REQUEST_TEMPLATE.md`).
 - Single writer: one worker owns an issue and its branch. Do not push over another worker's
